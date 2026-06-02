@@ -1,0 +1,294 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 1000;
+
+  padding: 24px 0;
+
+  transition: all 0.5s ease;
+}
+
+.navbar.scrolled {
+  padding: 12px 0;
+}
+
+.navbar-container {
+  width: min(1320px, calc(100% - 40px));
+
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  transition: all 0.5s ease;
+}
+
+.navbar.scrolled .navbar-container {
+  background: rgba(255, 253, 248, 0.78);
+
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  border-radius: 999px;
+
+  padding: 12px 24px;
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.08),
+    0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: var(--gradient-sunset);
+
+  color: white;
+
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+
+  box-shadow: 0 8px 25px rgba(201, 110, 72, 0.35);
+}
+
+.logo-text {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+
+  letter-spacing: -0.02em;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+}
+
+.desktop-nav a {
+  position: relative;
+
+  text-decoration: none;
+
+  color: rgba(26, 26, 26, 0.72);
+
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  transition: 0.3s;
+}
+
+.desktop-nav a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: -8px;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--accent);
+
+  transform: translateX(-50%);
+
+  transition: 0.35s;
+}
+
+.desktop-nav a:hover {
+  color: var(--accent);
+}
+
+.desktop-nav a:hover::after {
+  width: 100%;
+}
+
+.desktop-btn,
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  text-decoration: none;
+
+  padding: 14px 22px;
+
+  border-radius: 999px;
+
+  background: var(--foreground);
+  color: white;
+
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  transition: 0.35s ease;
+}
+
+.desktop-btn svg,
+.whatsapp-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.desktop-btn:hover,
+.whatsapp-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.18);
+}
+
+.menu-btn {
+  width: 48px;
+  height: 48px;
+
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  backdrop-filter: blur(14px);
+
+  transition: 0.3s ease;
+}
+
+.menu-btn:hover {
+  transform: scale(1.05);
+}
+
+.menu-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mobile-menu {
+  position: absolute;
+
+  top: 100%;
+  left: 0;
+  right: 0;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(-12px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0.35s;
+}
+
+.mobile-menu.active {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+.mobile-menu-content {
+  margin: 12px 24px;
+
+  padding: 28px;
+
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: var(--shadow-elevated);
+}
+
+.mobile-menu-content ul {
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.mobile-menu-content a {
+  text-decoration: none;
+
+  color: var(--foreground);
+
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+
+  transition: 0.3s;
+}
+
+.mobile-menu-content a:hover {
+  color: var(--accent);
+}
+
+.mobile-menu-content .whatsapp-btn {
+  margin-top: 10px;
+
+  width: 100%;
+
+  justify-content: center;
+
+  background: var(--gradient-sunset);
+  color: white !important;
+
+  font-weight: 600;
+}
+
+.mobile-menu-content .whatsapp-btn:hover {
+  color: white !important;
+}
+
+@media (max-width: 768px) {
+  .desktop-nav,
+  .desktop-btn {
+    display: none;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+
+  .navbar-container {
+    width: calc(100% - 24px);
+  }
+
+  .logo-text {
+    font-size: 1.15rem;
+  }
+}

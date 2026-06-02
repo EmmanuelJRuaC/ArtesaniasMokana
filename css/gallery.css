@@ -1,0 +1,207 @@
+.gallery {
+  padding: 120px 0;
+
+  background: var(--background);
+}
+
+.gallery-container {
+  width: min(1280px, calc(100% - 48px));
+
+  margin: auto;
+}
+
+.gallery-header {
+  margin-bottom: 60px;
+
+  max-width: 700px;
+}
+
+.gallery-label {
+  font-size: 0.75rem;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.3em;
+
+  color: var(--accent);
+}
+
+.gallery-title {
+  margin-top: 20px;
+
+  font-size: clamp(2.5rem, 5vw, 5rem);
+
+  line-height: 1.05;
+}
+
+.gallery-title span {
+  color: var(--accent);
+
+  font-style: italic;
+}
+
+.gallery-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  grid-auto-rows: 220px;
+
+  gap: 20px;
+}
+
+.gallery-item {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: 1.2s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-item::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0);
+
+  transition: 0.4s;
+
+  z-index: 1;
+}
+
+.gallery-item:hover::before {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.gallery-icon {
+  position: absolute;
+
+  right: 15px;
+  bottom: 15px;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+
+  z-index: 2;
+
+  opacity: 0;
+
+  transition: 0.4s;
+}
+
+.gallery-item:hover .gallery-icon {
+  opacity: 1;
+}
+
+.gallery-tall {
+  grid-row: span 2;
+}
+
+.gallery-wide {
+  grid-column: span 2;
+}
+
+/* MODAL */
+
+.gallery-modal {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.9);
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+
+  z-index: 9999;
+
+  backdrop-filter: blur(10px);
+}
+
+.gallery-modal.active {
+  display: flex;
+}
+
+.gallery-modal img {
+  max-width: 90vw;
+  max-height: 90vh;
+
+  border-radius: 24px;
+
+  animation: scaleIn 0.3s ease;
+}
+
+.gallery-close {
+  position: absolute;
+
+  top: 30px;
+  right: 30px;
+
+  width: 50px;
+  height: 50px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: white;
+
+  cursor: pointer;
+
+  font-size: 20px;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery {
+    padding: 90px 0;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-wide {
+    grid-column: span 2;
+  }
+}

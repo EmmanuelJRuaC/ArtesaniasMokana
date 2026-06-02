@@ -1,0 +1,178 @@
+.about {
+  position: relative;
+
+  padding: 120px 0;
+
+  background: var(--background);
+}
+
+.about-container {
+  width: min(1280px, calc(100% - 48px));
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: 5fr 7fr;
+
+  gap: 80px;
+
+  align-items: center;
+}
+
+.about-image-wrapper {
+  position: relative;
+}
+
+.about-glow {
+  position: absolute;
+
+  inset: -24px;
+
+  z-index: -1;
+
+  border-radius: 40px;
+
+  background: var(--gradient-warm);
+
+  filter: blur(40px);
+
+  opacity: 0.7;
+}
+
+.about-image-card {
+  overflow: hidden;
+
+  border-radius: 32px;
+
+  box-shadow: var(--shadow-elevated);
+}
+
+.about-image-card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  aspect-ratio: 4/5;
+}
+
+.about-badge {
+  position: absolute;
+
+  right: -20px;
+  bottom: -30px;
+
+  padding: 18px 20px;
+
+  border-radius: 20px;
+
+  box-shadow: var(--shadow-soft);
+}
+
+.about-badge-number {
+  font-family: var(--font-serif);
+
+  font-size: 2rem;
+
+  color: var(--accent);
+}
+
+.about-badge-text {
+  font-size: 0.75rem;
+
+  color: var(--muted-foreground);
+}
+
+.about-label {
+  color: var(--accent);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.3em;
+
+  font-size: 0.75rem;
+}
+
+.about-title {
+  margin-top: 20px;
+
+  font-size: clamp(2.5rem, 5vw, 5rem);
+
+  line-height: 1.05;
+}
+
+.about-title span {
+  color: var(--accent);
+
+  font-style: italic;
+}
+
+.about-description {
+  margin-top: 32px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+
+  font-size: 1.1rem;
+
+  line-height: 1.8;
+
+  color: var(--muted-foreground);
+}
+
+.about-stats {
+  margin-top: 40px;
+
+  padding-top: 32px;
+
+  border-top: 1px solid var(--border);
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 24px;
+}
+
+.stat-number {
+  font-family: var(--font-serif);
+
+  font-size: 2.5rem;
+
+  color: var(--foreground);
+}
+
+.stat-label {
+  margin-top: 6px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.1em;
+
+  font-size: 0.75rem;
+
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 992px) {
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+
+  .about-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 90px 0;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+}
