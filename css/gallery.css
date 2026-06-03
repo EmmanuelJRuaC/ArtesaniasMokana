@@ -162,7 +162,6 @@
 
 .gallery-close {
   position: absolute;
-
   top: 30px;
   right: 30px;
 
@@ -170,14 +169,13 @@
   height: 50px;
 
   border: none;
-
   border-radius: 50%;
-
   background: white;
-
   cursor: pointer;
 
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @keyframes scaleIn {
